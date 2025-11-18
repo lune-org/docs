@@ -139,7 +139,7 @@ See [`HashAlgorithm`] for a list of supported algorithms.
 
 #### Returns
 
-- The hash as a base64 string
+- The hash as a hex string
 
 ---
 
