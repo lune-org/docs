@@ -46,10 +46,11 @@ local workspace = game:GetService("Workspace")
 fs.writeDir("models")
 
 -- Then we save all of our instances in Workspace as model files, in our new directory
--- Note that a model file can actually contain several instances at once, so we pass a table here
+-- serializeModel writes a binary Roblox model by default, so use the .rbxm extension.
+-- A model file can contain several instances at once, so we pass a table here.
 for _, child in workspace:GetChildren() do
 	file = roblox.serializeModel({ child })
-	fs.writeFile("models/" .. child.Name, file)
+	fs.writeFile("models/" .. child.Name .. ".rbxm", file)
 end
 ```
 
