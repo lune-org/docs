@@ -15,7 +15,7 @@ The chapters in this book are organized to build on each other, starting with th
 5. [Networking](/docs/the-book/5-networking)
 6. [Working with Files](/docs/the-book/6-working-with-files)
 7. [Modules](/docs/the-book/7-modules)
-8. [Spawning Programs](/docs/the-book/8-spawning-programs)
+8. [Spawning Processes](/docs/the-book/8-spawning-processes/)
 9. [Task Scheduler](/docs/the-book/9-task-scheduler)
 
 By the end of this book, you'll understand how to use Lune for everything from simple automation scripts to complex networking applications. Let's get started!
