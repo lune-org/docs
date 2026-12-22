@@ -40,4 +40,4 @@ echo "print 'Hello, terminal!'" | lune run -
 
 ---
 
-**_<sup>[1]</sup>_** _Lune also supports files with the `.lua` extension, but using the `.luau` extension is highly recommended. Additionally, if you don't want Lune to look in subdirectories or try to find files with `.lua` / `.luau` extensions at all, you can provide an absolute file path. This will disable all file path parsing and checks, and just run the file directly._
+**_<sup>[1]</sup>_** _Lune also supports files with the `.lua` extension, but using the `.luau` extension is highly recommended. An absolute path skips the fallback search in the `lune` and `.lune` directories, but Lune still checks for both `.luau` and `.lua` files at that location. If both exist for the requested name, Lune reports it as ambiguous._
