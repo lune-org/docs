@@ -24,13 +24,13 @@ Let's start with a typical module setup that we'll use throughout this chapter:
 
 </FileTree>
 
-This structure shows the two main patterns you'll use - individual module files (`sibling.luau`) and directory modules (`modules/` with its `init.luau`).
+This structure shows the two main patterns you'll use - individual module files (`sibling.luau`) and directory modules (`directory/` with its `init.luau`).
 The contents of these files are not very important for this article, but here is an example for the sake of completeness:
 
 <Tabs>
 	<TabItem label="Main File">
 	```luau
-	// main.luau
+	-- main.luau
 	local sibling = require("./sibling")
 	local directory = require("./directory")
 
@@ -44,7 +44,7 @@ The contents of these files are not very important for this article, but here is
     </TabItem>
     <TabItem label="Sibling File">
     ```luau
-    // sibling.luau
+    -- sibling.luau
     return {
     	Hello = "World",
     }
@@ -52,16 +52,16 @@ The contents of these files are not very important for this article, but here is
     </TabItem>
     <TabItem label="Directory Module (init)">
     ```luau
-    // directory/init.luau
+    -- directory/init.luau
     return {
     	Child = require("@self/child"),
-    	Sibling = require("../sibling"),
+        Sibling = require("./sibling"),
     }
     ```
     </TabItem>
     <TabItem label="Child Module">
     ```luau
-    // directory/child.luau
+    -- directory/child.luau
     return {
     	Foo = "Bar",
     	Fizz = "Buzz",
@@ -77,13 +77,11 @@ Looking at our main file, you'll notice the require paths always start with `./`
 This means "relative to the current file", the same way it does in your terminal.
 When `main.luau` requires `"./sibling"`, Lune looks for `sibling.luau` in the same directory as `main`.
 
-The interesting part is `require("./modules")`.
-Lune sees this is a directory and automatically looks for `modules/init.luau`.
+The interesting part is `require("./directory")`.
+Lune sees this is a directory and automatically looks for `directory/init.luau`.
 Inside that init file, we use two different types of require statements:
 
-The statement `require("@self/child")` uses the special `@self` alias.
-Since init files represent their parent directory, `@self` here means - inside the "modules" directory.
-Without it, `require("./child")` would look for `child.luau` _next to the "modules" directory_, not inside it.
+An init file represents its directory. Here, `require("./sibling")` loads `sibling.luau` next to `directory/`, while `require("@self/child")` loads `child.luau` inside `directory/`.
 
 <Aside>
   **Q:** Wait, the main script requires a *directory*? <br />
