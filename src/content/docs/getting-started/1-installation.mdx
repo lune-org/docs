@@ -22,15 +22,16 @@ The preferred way of installing Lune is using [Rokit](https://github.com/rojo-rb
 
 3. ### Upgrading Lune
 
-   When a new version of Lune becomes available, Rokit makes it easy to upgrade. Navigate to your project directory using your terminal again, and run the following command:
+   When a new version of Lune becomes available, Rokit makes it easy to upgrade. Navigate to your project directory using your terminal again, then update the version in your tool manifest and install it:
 
    ```bash title="Terminal"
    rokit update lune
+   rokit install
    ```
 
 </Steps>
 
-If you prefer to install Lune globally and have it accessible on your entire system, instead of only in a specific project, you can do this with Rokit as well. Just add the `--global` option to the end of the commands above.
+If you prefer to install Lune globally and have it accessible on your entire system, instead of only in a specific project, you can do this with Rokit as well. Use `rokit add lune --global` to add it globally. The `--global` option also applies to `rokit update lune`, not to `rokit install`.
 
 ## Other Installation Options
 
